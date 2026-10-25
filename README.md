@@ -1,6 +1,6 @@
 # GeoSEG
 
-Code for a controlled comparison of training-data strategies for seismic facies segmentation on the F3 Netherlands benchmark. The accompanying manuscript is in preparation; results, trained models and figures will be released with the publication.
+Code for a controlled evaluation of training-data strategies for seismic facies segmentation on the F3 Netherlands dataset. The accompanying manuscript is under review; trained models, result files and figures will be released with the publication.
 
 This repository contains the code so that reviewers and readers can inspect the implementation. For questions or access requests, contact the corresponding author (below).
 
@@ -49,3 +49,7 @@ Code is released under the [MIT License](LICENSE).
 ## Contact
 
 Abdulrahman Al-Fakih, Center for Integrative Petroleum Research, King Fahd University of Petroleum and Minerals.
+
+## For reviewers: checking the implementation
+
+Run the scripts in the order of the table above (`00` to `13`). The manuscript reports the resulting per-seed mean IoU of every step-matched U-Net checkpoint in Appendix B and the script order in Table A1; a re-run with the same seeds should reproduce those values up to GPU non-determinism (small differences in the third decimal place are expected). The protocol that matters for the comparison is implemented in `scripts/09_step_matched_control.py` (equal optimiser steps for every arm), `analysis/paired_statistics.py` (paired-by-seed bootstrap) and `scripts/11_uncertainty_quality.py` (MC-Dropout metrics). The F3 data are third-party and are not included.
